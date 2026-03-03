@@ -1,0 +1,64 @@
+# ──────────────────────────────────────────────────────────────
+# Ad Audit Tool — Configuration
+# ──────────────────────────────────────────────────────────────
+# Copy this file to config.yaml and fill in your credentials.
+# All API keys are optional — the tool works without them but
+# with reduced functionality (manual data input only).
+# ──────────────────────────────────────────────────────────────
+
+# Google Ads API (for live account auditing)
+# Get credentials: https://developers.google.com/google-ads/api/docs/get-started
+google_ads:
+  developer_token: ""          # From Google Ads API Center
+  client_id: ""                # OAuth2 client ID
+  client_secret: ""            # OAuth2 client secret
+  refresh_token: ""            # OAuth2 refresh token
+  login_customer_id: ""        # MCC account ID (if using MCC)
+
+# Meta Marketing API (for live account auditing)
+# Get token: https://developers.facebook.com/tools/accesstoken/
+meta:
+  access_token: ""             # Long-lived access token
+  app_id: ""                   # Facebook App ID
+  app_secret: ""               # Facebook App Secret
+
+# Google PageSpeed Insights (for real Core Web Vitals)
+# Get key: https://console.cloud.google.com/apis/credentials
+# Free tier: 25,000 requests/day
+google_pagespeed:
+  api_key: ""
+
+# Anthropic (for AI creative scoring)
+# Get key: https://console.anthropic.com/
+anthropic:
+  api_key: ""                  # Or set ANTHROPIC_API_KEY env var
+
+# Audit defaults
+defaults:
+  platform: "google"           # Default platform for single audits
+  industry: "ecommerce"        # Default industry for benchmarks
+  report_format: "markdown"    # markdown or pdf
+  days: 30                     # Default lookback period
+
+# Scoring customization (optional — override defaults)
+scoring:
+  # Adjust category weights per platform (must sum to 100)
+  # google:
+  #   conversion_tracking: 25
+  #   wasted_spend: 20
+  #   account_structure: 15
+  #   keywords: 15
+  #   ads_assets: 15
+  #   settings: 10
+
+  # Custom grade thresholds
+  # grades:
+  #   A: 90
+  #   B: 75
+  #   C: 60
+  #   D: 40
+
+# Benchmark freshness
+benchmarks:
+  auto_update: false           # Auto-update when stale (>90 days)
+  update_interval_days: 90     # How often to check freshness
