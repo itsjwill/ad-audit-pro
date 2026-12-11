@@ -41,7 +41,7 @@ QUERIES = {
             campaign.id, campaign.name, campaign.status,
             campaign.advertising_channel_type,
             campaign.bidding_strategy_type,
-            campaign.budget_amount_micros,
+            campaign_budget.amount_micros,
             metrics.impressions, metrics.clicks, metrics.cost_micros,
             metrics.conversions, metrics.conversions_value,
             metrics.search_impression_share,
